@@ -1,0 +1,261 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body style="position:relative;padding:5px;margin:auto;">
+
+<style>
+.price-list{margin:0 auto; width:960px;}
+.pricing_box  { 
+   font-family:Tahoma, Geneva, sans-serif;
+   border: 1px solid #ccc; 
+   float: left;
+   text-align: center;
+   padding: 0 0 0px 0;
+   margin-left:-1px; 
+   box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.5);
+   -moz-box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.5);
+    background: #fff;
+}
+
+.pricing_box.radius-left { 
+-webkit-border-top-left-radius: 5px;
+ border-top-left-radius: 5px;
+  -moz-border-top-left-radius: 5px;
+  -webkit-border-bottom-left-radius: 5px;
+   border-bottom-left-radius: 5px; 
+   -moz-border-bottom-left-radius: 5px;}
+
+.pricing_box.radius-right {
+	 -webkit-border-top-right-radius: 5px;
+	  border-top-right-radius: 5px; 
+	  -moz-border-top-right-radius: 5px;
+	   -webkit-border-bottom-right-radius: 5px;
+	    border-bottom-right-radius: 5px; 
+		-moz-border-bottom-right-radius: 5px;}
+
+.pricing_box .price-header  { 
+    color:#000;
+	font-size:14px;
+	font-family:Verdana, Geneva, sans-serif;
+    border-bottom:3px solid #9ED929;
+  }
+
+.pricing_box .price-header { width: 100%; height: 68px; }
+.pricing_box .price-header span { position: relative; top: 20px; font-weight: bold; line-height: 28px;}
+.pricing_box p { line-height: 28px;}
+.pricing_box div:nth-child(2) { list-style: none; margin: 0 0 0 0!important; text-align: center;}
+
+.pricing_box { width:125px; font-size: 12px; }
+
+.pricing_box div:nth-child(2) div { line-height: 4em; padding-left: 0px!important; margin-left:0; list-style-type: none!important;}
+.pricing_box div:nth-child(2) div.odd { background: #F9F9F9;}
+.pricing_box div:nth-child(2) div.even { background: #fff;}
+.pricing_box strong { height: 12px; padding-left: 0px; font-style: normal; color: gray; }
+.pricing_box strong.no { background-position: 0 0;}
+.pricing_box strong.yes { background-position: 0 -15px;}
+
+.pricing_box div:nth-child(3){ margin: 16px 0; font-size: 14px; display: block; font-weight: bold;}
+.pricing_box div:nth-child(3) em{ font-size: 10px; font-weight: bold;}
+
+.pricing_box p.button a { 
+    font-size: 16px; 
+	height:35px;
+	font-weight:bold; 
+	background:-webkit-gradient(
+        linear,
+        left bottom,
+        left top,
+        color-stop(0.02, rgb(241,242,243)),
+        color-stop(0.51, rgb(244,245,246)),
+        color-stop(0.87, rgb(247,248,249))
+        );
+    background: -moz-linear-gradient(
+        center bottom,
+        rgb(241,242,243) 2%,
+        rgb(245,246,247) 51%,
+        rgb(248,249,241) 87%
+        );
+    -webkit-border-top-left-radius:5px;
+    -webkit-border-top-right-radius:5px;
+    -moz-border-radius:5px 5px 0px 0px;
+    border-top-left-radius:5px;
+    border-top-right-radius:5px;
+    border-bottom-left-radius:5px;
+    border-bottom-right-radius:5px;
+}
+
+.pricing_box p.button a:hover{
+	background:#9ed72f;
+	}
+
+.pricing_box.large { 
+     position: relative;
+	 z-index: 9; 
+	 margin-top: -20px; 
+	 -moz-box-shadow: 0 1px 10px #cbcbcb; 
+	 -webkit-box-shadow: 0 1px 10px #cbcbcb; 
+	 box-shadow: 0px 1px 10px #cbcbcb; 
+	 padding: 0 0 0 0; border-radius: 5px;}
+
+.pricing_box.large .price-header {
+	color:#fff;
+	font-size:16px;
+	height:85px;
+    text-shadow:1px 1px 1px #568F23;
+    border:1px solid #93CE37;
+    border-bottom:3px solid #9ED929;
+    background-color:#9DD929;
+    background:-webkit-gradient(
+        linear,
+        left bottom,
+        left top,
+        color-stop(0.02, rgb(123,192,67)),
+        color-stop(0.51, rgb(139,198,66)),
+        color-stop(0.87, rgb(158,217,41))
+        );
+    background: -moz-linear-gradient(
+        center bottom,
+        rgb(123,192,67) 2%,
+        rgb(139,198,66) 51%,
+        rgb(158,217,41) 87%
+        );
+    -webkit-border-top-left-radius:5px;
+    -webkit-border-top-right-radius:5px;
+    -moz-border-radius:5px 5px 0px 0px;
+    border-top-left-radius:5px;
+    border-top-right-radius:5px;}
+
+.pricing_box.large .price-header span{ top: 30px;}
+.pricing_box.large p.button a{ 
+ font-size: 16px; 
+	height:35px;
+	font-weight:bold; 
+	background:-webkit-gradient(
+        linear,
+        left bottom,
+        left top,
+        color-stop(0.02, rgb(123,192,67)),
+        color-stop(0.51, rgb(139,198,66)),
+        color-stop(0.87, rgb(158,217,41))
+        );
+    background: -moz-linear-gradient(
+        center bottom,
+        rgb(123,192,67) 2%,
+        rgb(139,198,66) 51%,
+        rgb(158,217,41) 87%
+        );
+    -webkit-border-top-left-radius:5px;
+    -webkit-border-top-right-radius:5px;
+    -moz-border-radius:5px 5px 0px 0px;
+    border-top-left-radius:5px;
+    border-top-right-radius:5px;
+    border-bottom-left-radius:5px;
+    border-bottom-right-radius:5px;
+ }
+.pricing_box.large p.button a:hover{ 
+    background:#9ed72f;
+	}
+
+/*Buttons*/
+p.button { margin: 0 20px 0 0; padding: 0; display: inline-block; 	margin-bottom: 20px;}
+p.button a{ float: left; line-height:32px; *line-height:28px; margin: 0 -20px 0 0!important; padding: 0 20px; height:100%; border: none; cursor: pointer; color: #3f4950; font-size: 12px; font-family:Tahoma, Geneva, sans-serif; text-shadow: 0 1px 0 #fff; text-decoration:none }
+p.button a:hover{text-decoration: none;}
+
+</style>
+
+<div id="price-list">
+<!-- 1 -->
+<div class="pricing_box radius-left">
+  	<div class="price-header"><span>Basic</span></div>
+	<div>
+	<div class="even"><strong class="yes" id="plan_1">1hr(s) 20min(s) a week</strong></div>
+	<div class="odd"><strong class="yes" id="price_1">49.99 $</strong></div>
+	</div>
+	<div id="hour_1">Price per month</div>
+    <p class="button signup"><a href="http://www.alsafwaarabia.com/beta/index.php?ref=signup">Start</a></p>
+</div>
+<!-- 2 -->
+<div class="pricing_box radius-left">
+	<div class="price-header"><span>Medium</span></div>
+	<div>
+	<div class="even"><strong class="yes" id="plan_2">2hr(s) 30min(s) a week</strong></div>
+	<div class="odd"><strong class="yes" id="price_2">74.99 $</strong></div>
+	</div>
+	<div id="hour_2">Price per month</div>
+    <p class="button signup"><a href="http://www.alsafwaarabia.com/beta/index.php?ref=signup">Start</a></p></div>
+<!-- 3 -->
+<div class="pricing_box large radius-right">
+  <div class="price-header"><span>Regular</span><div style="margin-top:30px!important;">Limited Offer</div></div>
+	<div>
+    <div class="even"><strong class="yes" id="plan_3">3hr(s) 30min(s) a week</strong></div>
+    <div class="odd"><strong class="yes" id="price_3">99.99 $</strong></div>
+	</div>
+	<div id="hour_3">Price per month</div>
+    <p class="button signup"><a href="http://www.alsafwaarabia.com/beta/index.php?ref=signup">Start</a></p>
+</div>
+<!-- 4 -->
+<div class="pricing_box radius-right">
+  <div class="price-header"><span>Custom</span></div>
+	<div>
+    <div class="even"><strong class="yes" id="plan_4">Custom hours a week</strong></div>
+    <div class="odd"><strong class="yes" id="price_4">Various</strong></div>
+	</div>
+	<div id="hour_4">Price per month</div>
+    <p class="button signup"><a href="http://www.alsafwaarabia.com/beta/index.php?ref=signup">Start</a></p>
+</div>
+<!-- 5 -->
+<div class="pricing_box radius-right">
+  <div class="price-header"><span>Summer</span></div>
+	<div>
+    <div class="even"><strong class="yes"  id="plan_5">Summer intensive classes</strong></div>
+    <div class="odd"><strong class="yes" id="price_5">Various</strong></div>
+	</div>
+	<div id="hour_5">Price per month</div>
+    <p class="button signup"><a href="http://www.alsafwaarabia.com/beta/index.php?ref=signup">Start</a></p>
+</div></div>
+
+<script type="text/javascript">
+
+var prices = [
+                '$59.99',
+                '$99.99',
+                '$114.99',
+                'various',
+                'various'
+            ];
+var plans = [
+                '90 mins a week',
+                '150 mins a week',
+                '210 mins a week',
+                'Custom Courses',
+                'Intensive courses'
+            ];
+var hours = [
+                '6 hrs a month',
+                '10 hrs a month',
+                '14 hrs a month',
+                'Price per month',
+                '16+ hrs a month'
+            ];
+
+
+for (var i=0; i< prices.length; i++) {
+    $('#price_'+(i+1)).html(prices[i]);
+    $('#plan_'+(i+1)).html(plans[i]);
+    $('#hour_'+(i+1)).html(hours[i]);
+}
+
+
+var get_height = window.innerHeight; 
+var get_height1 =  get_height - 40;
+var get_container = document.getElementById('price-list');
+get_container.style.height =  get_height1 + 'px';
+</script>
+
+</body>
+</html>
