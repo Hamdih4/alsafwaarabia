@@ -5,8 +5,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+header('Content-type: application/json');
 
-include "../web-config.php";
+//include "../web-config.php";
 
 $title = $_POST['title'];
 $desc = $_POST['description'];

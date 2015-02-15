@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <script src="//code.jquery.com/jquery-1.11.2.min.js"></script>
+
+        <!-- Latest compiled and minified CSS -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
+
+        <!-- Optional theme -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
+
+        <!-- Latest compiled and minified JavaScript -->
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+    </head>
+    <body>
+<!--        <div class="panel panel-primary">  Courses 
+          <div class="panel-heading lead">Courses</div>
+            <div class="panel-body text-center">
+                
+                <button id="courses-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-book" aria-hidden="true"> Courses</span>
+                </button>
+                
+                <button id="new-course-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-plus" aria-hidden="true"> New</span>
+                </button>
+
+                <div class="table-responsive" id="courses-container">
+                    <table id="courses-table" class="table table-bordered" data-height="299" data-show-refresh="true" data-show-toggle="true" data-show-columns="true" data-search="true" data-select-item-name="toolbar1">
+                        <thead>
+                        <tr>
+                            <th class="text-center info" data-field="state" data-radio="true">Course ID</th>
+                            <th class="text-center info" data-field="id" data-align="right">Title</th>
+                            <th class="text-center info" data-field="name" data-align="center">Description</th>
+                            <th class="text-center info" data-field="price" data-align="left">Time</th>
+                            <th class="text-center info" data-field="type" data-align="left"></th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+                
+                <button id="courses-close-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-remove" aria-hidden="true"> Close</span>
+                </button>
+                
+            </div>
+        </div>  End Courses 
+        
+        <div class="panel panel-primary">  Payments 
+          <div class="panel-heading lead">Payments</div>
+            <div class="panel-body text-center">
+                
+                <button id="payments-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-usd" aria-hidden="true"> Payments</span>
+                </button>
+                
+                <button id="new-payment-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-plus" aria-hidden="true"> New</span>
+                </button>                
+
+                <div class="table-responsive" id="payments-container">
+                    <table id="payments-table" class="table table-bordered" data-height="299" data-show-refresh="true" data-show-toggle="true" data-show-columns="true" data-search="true" data-select-item-name="toolbar1">
+                        <thead>
+                        <tr>
+                            <th class="text-center info" data-field="id" data-radio="true">Transaction ID</th>
+                            <th class="text-center info" data-field="cardholder" data-align="right">Card Holder</th>
+                            <th class="text-center info" data-field="amount" data-align="center">Amount</th>
+                            <th class="text-center info" data-field="date" data-align="left">Date</th>
+                            <th class="text-center info" data-field="type" data-align="left"></th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+                
+                <button id="payments-close-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-remove" aria-hidden="true"> Close</span>
+                </button>
+                
+            </div>
+        </div>  End Payments 
+        
+        <div class="panel panel-primary">  Users 
+          <div class="panel-heading lead">Users</div>
+            <div class="panel-body text-center">
+                
+                <button id="users-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-user" aria-hidden="true"> Users</span>
+                </button>
+
+                <button id="new-user-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-plus" aria-hidden="true"> New</span>
+                </button>
+
+                <div class="table-responsive" id="users-container">
+                    <table id="users-table" class="table table-bordered" data-height="299" data-show-refresh="true" data-show-toggle="true" data-show-columns="true" data-search="true" data-select-item-name="toolbar1">
+                        <thead>
+                        <tr>
+                            <th class="text-center info" data-field="id" data-radio="true">ID</th>
+                            <th class="text-center info" data-field="email" data-align="right">Email</th>
+                            <th class="text-center info" data-field="password" data-align="center">Password</th>
+                            <th class="text-center info" data-field="type" data-align="left">Type</th>
+                            <th class="text-center info" data-field="type" data-align="left"></th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+                
+                <button id="users-close-btn" type="button" class="btn btn-default" aria-label="Left Align">
+                  <span class="glyphicon glyphicon glyphicon-remove" aria-hidden="true"> Close</span>
+                </button>
+                
+            </div>
+        </div>  End Users -->
+        
+        <script type="text/javascript" src="../js/models/reportsModel.js"></script>
+        <script type="text/javascript" src="../js/views/reports.js"></script>
+        <script type="text/javascript" src="../js/controllers/reportsController.js"></script>
+        <script>
+        $(function () {
+            buildReportView(courses);
+            buildReport(courses);
+            
+            buildReportView(payments);
+            buildReport(payments);
+            
+            buildReportView(users);
+            buildReport(users);           
+        }());
+        </script>
+        
+    </body>
+</html>
