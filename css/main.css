@@ -8,7 +8,7 @@ and open the template in the editor.
     Author     : Hamdi
 */
 /* Page */
-body, .page-container {
+/*body, .page-container {
    height: 100% !important;
    width: 100% !important;
    margin: 0 !important;
@@ -16,12 +16,11 @@ body, .page-container {
    background-color: #f9f9f9;
 }
 
-/* Menu */
+ Menu 
 .left-panel {
-/*    position: fixed;
+    position: fixed;
     left: 0;
-    height: 100%;*/
-    
+    height: 100%;
 }
 
 .menu-container {
@@ -51,7 +50,7 @@ body, .page-container {
     margin: 0;
 }
 
-/* Page content styles */
+ Page content styles 
 .header {
     padding-left: 10px;
 }
@@ -67,14 +66,14 @@ body, .page-container {
 }
 
 
-/* Page footer */
+ Page footer 
 .page-footer {
     position: fixed;
     bottom: 10px;
     left: 40%;
 }
 
-/* Separator */
+ Separator 
 .separator {
     width: 80%;
     height: 5px;
@@ -82,7 +81,7 @@ body, .page-container {
     margin: 0 auto;
     margin-bottom: 5px;
     opacity:0.4;
-    filter:alpha(opacity=40); /* For IE8 and earlier */    
+    filter:alpha(opacity=40);  For IE8 and earlier     
 }
 
 .space {
@@ -105,4 +104,210 @@ body, .page-container {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;    
+}*/
+
+/*
+ Version 1.0 css
+*/
+
+body {
+    padding: 0;
+    margin: 0;
+    background-color: #00ff00;
 }
+
+.background {
+    background-image: linear-gradient(to bottom,#337ab7 0,#2b669a 100%);	
+}
+
+h1 {
+    padding-bottom: 10px;
+}
+
+.title {
+    padding: 30px;
+    /*background-color: #333;*/
+    background-image: linear-gradient(to bottom,#337ab7 0,#2b669a 100%);
+    border-color: #2b669a;
+    color: white;
+    margin: 0 !important;
+}
+
+.menu {
+    width: 100%;
+    height: 45px;
+    /*overflow-x: hidden;*/
+    /*border: thin black solid;*/
+}
+
+.head {
+    color: #337ab7;
+}
+
+.news {
+    height: auto;
+    background-color: #ddd;
+    color: #999;
+    /*padding: 10px;*/
+    border: thin #aaa solid;
+}
+
+.content {
+    height: auto;
+    min-height: 850px;
+    border: thin #ddd solid;
+    /*padding: 10px;*/
+}
+
+a {
+    padding: 10px;
+}
+
+.article {
+    padding-top: 10px;
+    width: 100%;
+    height: 100%;
+    min-height: 850px;
+}
+
+.footer {
+    padding: 10px;
+    color: #337ab7;
+}
+
+sp {
+    padding-left: 100px;
+    margin-left: 100px;
+}
+
+h3 {
+    padding: 10px;
+}
+
+.white {
+    color: white;
+}
+
+/*
+    Marquee
+*/
+
+.marquee {  
+    width: 1200px;  
+    height: 50px;  
+    margin:0 auto;  
+    overflow: hidden;  
+    /*position: relative;*/  
+    /*border: 1px solid #000;*/  
+    /*margin: 25px auto;*/    
+  
+    background-color: #ddd;  
+  
+    /*-webkit-border-radius: 5px;*/  
+    /*border-radius: 5px;*/  
+  
+    /*-webkit-box-shadow: inset 0px 2px 2px rgba(0, 0, 0, .5), 0px 1px 0px rgba(250, 250, 250, .2);*/  
+    /*box-shadow: inset 0px 2px 2px rgba(0, 0, 0, .5), 0px 1px 0px rgba(250, 250, 250, .2);*/  
+}
+
+.marquee p {  
+    position: absolute;  
+    font-family: Tahoma, Arial, sans-serif;  
+    width: 100%;  
+    height: 100%;  
+    margin: 25px auto;  
+    line-height: 0px;  
+    text-align: center;  
+    color: #999;  
+/*    text-shadow: 1px 1px 0px #000000;  
+    filter: dropshadow(color=#000000, offx=1, offy=1);*/
+} 
+
+.marquee p {  
+    transform: translateX(100%);  
+}  
+
+@keyframes left-one {
+    0%  {transform:translateX(100%);}
+    10% {transform:translateX(0);}
+    20% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@keyframes left-two {
+    20%  {transform:translateX(100%);}
+    30% {transform:translateX(0);}
+    40% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@keyframes left-three {
+    40%  {transform:translateX(100%);}
+    50% {transform:translateX(0);}
+    60% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@keyframes left-four {
+    60%  {transform:translateX(100%);}
+    70% {transform:translateX(0);}
+    80% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@keyframes left-five {
+    80%  {transform:translateX(100%);}
+    90% {transform:translateX(0);}
+    100% {transform:translateX(-100%);}
+}
+
+@-webkit-keyframes left-one {
+    0%  {transform:translateX(100%);}
+    10% {transform:translateX(0);}
+    20% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@-webkit-keyframes left-two {
+    20%  {transform:translateX(100%);}
+    30% {transform:translateX(0);}
+    40% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@-webkit-keyframes left-three {
+    40%  {transform:translateX(100%);}
+    50% {transform:translateX(0);}
+    60% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@-webkit-keyframes left-four {
+    60%  {transform:translateX(100%);}
+    70% {transform:translateX(0);}
+    80% {transform:translateX(-100%);}
+    100% {transform:translateX(-100%);}
+}
+@-webkit-keyframes left-five {
+    80%  {transform:translateX(100%);}
+    90% {transform:translateX(0);}
+    100% {transform:translateX(-100%);}
+}
+
+.marquee p:nth-child(1) {  
+    animation: left-one 40s ease infinite;  
+    -webkit-animation: left-one 40s ease infinite;  
+}
+
+.marquee p:nth-child(2) {  
+    animation: left-two 40s ease infinite;  
+    -webkit-animation: left-two 40s ease infinite;  
+}
+
+.marquee p:nth-child(3) {  
+    animation: left-three 40s ease infinite;  
+    -webkit-animation: left-three 40s ease infinite;  
+}
+
+.marquee p:nth-child(4) {  
+    animation: left-four 40s ease infinite;  
+    -webkit-animation: left-four 40s ease infinite;  
+}
+
+.marquee p:nth-child(5) {  
+    animation: left-five 40s ease infinite;  
+    -webkit-animation: left-five 40s ease infinite;  
+} 
