@@ -45,7 +45,7 @@ if ($email)
     }
     else if ($type == 'admin')
     {
-        $result = $db->query("SELECT * FROM course, class WHERE course.id = class.course_id");
+        $result = $db->query("SELECT * FROM course");
 
         if ($result->num_rows > 0)
         {
@@ -56,9 +56,6 @@ if ($email)
                 $data .= '{"id":"'.$record->id.
                         '","title":"'.$record->title.
                         '","description":"'.$record->description.
-                        '","student_id":"'.$record->student_id.
-                        '","teacher_id":"'.$record->teacher_id.
-                        '","time":"'.$record->time.
                     '"}';
 
                 if ($counter != $result->num_rows - 1) {
@@ -73,6 +70,8 @@ if ($email)
             echo json_encode($data);
         }
     }
+} else {
+    echo "Error: fields missing";
 }
 ?>
 
