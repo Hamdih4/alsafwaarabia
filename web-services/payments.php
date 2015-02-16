@@ -53,9 +53,10 @@ if ($email)
             $data = '{"payments": [';
             while ($record = $result->fetch_object())
             {
-                $data .= '{"id":"'.$record->transaction_id.
+                $data .= '{"transaction_id":"'.$record->transaction_id.
                         '","cardholder":"'.$record->cardholder.
                         '","amount":"'.$record->amount.
+                        '","description":"'.$record->description.
                         '","date":"'.$record->date.
                     '"}';
                 
@@ -71,6 +72,8 @@ if ($email)
             echo json_encode($data);
         }
     }
+} else {
+    echo 'Not Allowed!';
 }
 ?>
 

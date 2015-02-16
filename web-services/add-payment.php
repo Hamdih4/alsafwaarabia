@@ -6,24 +6,41 @@
  * and open the template in the editor.
  */
 
-include "../web-config.php";
+header('Content-type: application/json');
 
-$txn = $_POST['transaction-id'];
-$std = $_POST['student-id'];
-$course = $_POST['course-id'];
-$email = $_POST['email'];
+//include "../web-config.php";
+
+define('DB_NAME', 'hamdih4_alsafwa');
+
+/** MySQL database username */
+define('DB_USER', 'hamdih4_admin');
+
+/** MySQL database password */
+define('DB_PASSWORD', 'QAr7%O~CJF0f');
+
+/** MySQL hostname */
+define('DB_HOST', 'localhost');
+
+/** Database Charset to use in creating database tables. */
+define('DB_CHARSET', 'utf8');
+
+/** The Database Collate type. Don't change this if in doubt. */
+define('DB_COLLATE', '');
+
+$db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
+
+$txn = $_POST['transaction_id'];
 $holder = $_POST['cardholder'];
 $amount = $_POST['amount'];
 $desc = $_POST['description'];
 $date = $_POST['date'];
 
-if ($txn && $std && $course && $amount && $email && $date)
+if ($txn && $holder && $amount && $desc && $date)
 {
     $sql = "INSERT INTO payment (".
-           "transaction_id, user_id, course_id, email,".
+           "transaction_id,".
            "cardholder, amount, description, date) VALUES (".
-           "'$txn','$std','$course','$email',".
-           "'$holder','$amount','$desc','$date')";
+           "'$txn','$holder','$amount','$desc','$date')";
     
     $result = $db->query($sql);
     
