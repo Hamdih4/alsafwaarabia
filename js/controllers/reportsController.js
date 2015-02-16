@@ -4,37 +4,38 @@
  * and open the template in the editor.
  */
 
+
 function setupReport(report) {
     var modes;
     
     modes = {
         close: function () {
-            $('#' + report.container).hide();
-            $('#' + report.buttons.close).hide();
-            $('#' + report.input).hide();
-            $('#' + report.alert).hide();
-            $('#' + report.success).hide();
+            $('#' + report.title + common.container).hide();
+            $('#' + report.title + common.close).hide();
+            $('#' + report.title + common.input).hide();
+            $('#' + report.title + common.error).hide();
+            $('#' + report.title + common.success).hide();
             
-            $('#' + report.buttons.new).show();
-            $('#' + report.buttons.open).show();
+            $('#' + report.title + common.new).show();
+            $('#' + report.title + common.open).show();
         },
         open: function () {
-            $('#' + report.buttons.open).hide();
-            $('#' + report.buttons.new).hide();
-            $('#' + report.input).hide();
+            $('#' + report.title + common.open).hide();
+            $('#' + report.title + common.new).hide();
+            $('#' + report.title + common.input).hide();
 
-            $('#' + report.buttons.close).show();
-            $('#' + report.container).show();
-            $('.' + report.records).show();
+            $('#' + report.title + common.close).show();
+            $('#' + report.title + common.container).show();
+            $('.' + report.title + common.records).show();
         },
         new: function () {
-            $('#' + report.buttons.new).hide();
-            $('#' + report.buttons.open).hide();
-            $('#' + report.container).show();
-            $('#' + report.input).show();
-            $('#' + report.buttons.close).show();
+            $('#' + report.title + common.new).hide();
+            $('#' + report.title + common.open).hide();
+            $('#' + report.title + common.container).show();
+            $('#' + report.title + common.input).show();
+            $('#' + report.title + common.close).show();
 
-            $('.' + report.records).hide();            
+            $('.' + report.title + common.records).hide();            
         },
         save: function () {
             addRecord(report);
@@ -43,10 +44,10 @@ function setupReport(report) {
     
     modes.close();
     
-    $('#' + report.buttons.open).click(modes.open);
-    $('#' + report.buttons.close).click(modes.close);
-    $('#' + report.buttons.new).click(modes.new);
-    $('#' + report.buttons.save).click(modes.save);
+    $('#' + report.title + common.open).click(modes.open);
+    $('#' + report.title + common.close).click(modes.close);
+    $('#' + report.title + common.new).click(modes.new);
+    $('#' + report.title + common.save).click(modes.save);
 }
 
 function loadReport(report) {
@@ -55,25 +56,90 @@ function loadReport(report) {
         type: "post",
         dataType: "json",
         success: function(data, textStatus, jqXHR) {
+            // preserve newlines, etc - use valid JSON
+            data = data.replace(/\\n/g, "\\n")  
+                           .replace(/\\'/g, "\\'")
+                           .replace(/\\"/g, '\\"')
+                           .replace(/\\&/g, "\\&")
+                           .replace(/\\r/g, "\\r")
+                           .replace(/\\t/g, "\\t")
+                           .replace(/\\b/g, "\\b")
+                           .replace(/\\f/g, "\\f");
+            // remove non-printable and other non-valid JSON chars
+            data = data.replace(/[\u0000-\u0019]+/g,""); 
             var result = JSON.parse(data);
             drawTable(report, result[report.data]);
+            onSuccess(report, 'Data Loaded Successfully!');
         },
         error: function(a, b, c) {
             console.log(a, b, c);
+            onError(report, a.responseText);
         }
     });
 }
 
 function addRecord(report) {
+    var data = {},
+        field;
+    
+    for (var i=0; i<report.fields.length; i++) {
+        field = report.fields[i];
+        data[field] = $('#' + report.title + '-' + field).val();
+    }
+
     $.ajax({
         url: report.getAddRecordURL(),
         type: "post",
         dataType: "json",
+        data: data,
         success: function(data, textStatus, jqXHR) {
             onSuccess(report, data);
         },
         error: function(a, textStatus, c) {
-            console.log(a);
+            onError(report, a.responseText);
+        }
+    });
+}
+
+function deleteRecord(report, index) {
+    var data = {},
+        field;
+    
+    field = report.fields[0];
+    data[field] = $('#' + report.title + field + (index + 1)).val();
+
+    $.ajax({
+        url: report.getDeleteRecordURL(),
+        type: "post",
+        dataType: "json",
+        data: data,
+        success: function(data, textStatus, jqXHR) {
+            onSuccess(report, data);
+        },
+        error: function(a, textStatus, c) {
+            onError(report, a.responseText);
+        }
+    });
+}
+
+function editRecord(report, index) {
+    var data = {},
+        field;
+
+    for (var i=0; i<report.fields.length; i++) {
+        field = report.fields[i];
+        data[field] = $('#' + report.title + field + (index + 1)).val();
+    }
+
+    $.ajax({
+        url: report.getEditRecordURL(),
+        type: "post",
+        dataType: "json",
+        data: data,
+        success: function(data, textStatus, jqXHR) {
+            onSuccess(report, data);
+        },
+        error: function(a, textStatus, c) {
             onError(report, a.responseText);
         }
     });
@@ -98,18 +164,36 @@ function drawRow(report, rowData, cl, index) {
         editBtn,
         deleteBtn;
 
-    row = $('<tr class="' + report.records + '"/>');
+    row = $('<tr class="' + report.title + common.records + '"/>');
     fields = report.fields;
-    editBtn = tableBuilder.buttons.edit[0] + (i+1) + tableBuilder.buttons.edit[1];
-    deleteBtn = tableBuilder.buttons.remove[0] + (i+1) + tableBuilder.buttons.remove[1];
+    editBtn = tableBuilder.buttons.edit[0] + report.title + common.edit + (index+1) + tableBuilder.buttons.edit[1];
+    deleteBtn = tableBuilder.buttons.remove[0] + report.title + common.remove + (index+1) + tableBuilder.buttons.remove[1];
 
-    $('#' + report.table).append(row);
+    $('#' + report.title + common.table).append(row);
 
     for (var i = 0; i<fields.length; i++) {
-        row.append($("<td class='"+ cl +"'>" + rowData[fields[i]] + "</td>"));
+        row.append($("<td class='"+ cl +"'><input class='text-center' type='text' id='" +
+                report.title + fields[i] + (index + 1) +
+                "' value='" + rowData[fields[i]] + "'></td>"));
     }
 
     row.append($("<td class='"+ cl +"'>" + editBtn + deleteBtn + "</td>"));
+    
+    $('#' + report.title + common.edit + (index + 1)).click(function () {
+        var confirmed = confirm("Are you sure you want to save changes to " + report.title +
+                " id =(" +  rowData[fields[0]] + ")!");
+        if (confirmed) {
+            editRecord(report, index);
+        }
+    });
+    
+    $('#' + report.title + common.remove + (index + 1)).click(function () {
+        var confirmed = confirm("Are you sure you want to delete from " + report.title +
+                " id =(" +  rowData[fields[0]] + ")!");
+        if (confirmed) {
+            deleteRecord(report, index);
+        }
+    });
 }
 
 function buildReport(report) {
@@ -118,15 +202,19 @@ function buildReport(report) {
 }
 
 function onSuccess(report, data) {
-    $('#' + report.success).show();
-    $('#' + report.success).text(data);
+    $('#' + report.title + common.success).show();
+    $('#' + report.title + common.success).text(data);
     
-    $('#' + report.success).fadeOut(3000);
+    setTimeout(function () {
+        $('#' + report.title + common.success).fadeOut(3000);
+    }, 3000);
 }
 
 function onError(report, data) {
-    $('#' + report.alert).show();
-    $('#' + report.alert).text(data);
-
-    $('#' + report.alert).fadeOut(3000);
+    $('#' + report.title + common.error).show();
+    $('#' + report.title + common.error).text(data);
+    
+    setTimeout(function () {
+        $('#' + report.title + common.error).fadeOut(3000);
+    }, 3000);        
 }

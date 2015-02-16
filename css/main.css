@@ -188,6 +188,24 @@ h3 {
     color: white;
 }
 
+input[type="text"] {
+  display: block;
+  margin: 0;
+  width: 100%;
+  /*appearance: none;*/
+  box-shadow: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  
+  margin: auto auto;
+}
+
+td {
+    max-width: 100px !important;
+    max-height: 100px !important;
+}
+
 /*
     Marquee
 */
