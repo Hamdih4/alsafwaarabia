@@ -17,12 +17,38 @@ var common = {
     new: '-new-btn',
     save: '-save-btn',
     edit: '-edit-btn',
+    left: '-left-btn',
+    right: '-right-btn',
+    first: '-first-btn',
+    last: '-last-btn',
+    refresh: '-refresh-btn',
     remove: '-remove-btn',
     input: '-input',
     records: '-records',
     error: '-error',
     success: '-success'
 }
+
+var classes = {
+  title: 'Classes',
+  titleIcon: 'glyphicon-list-alt',
+  getURL: function () {
+    return '../web-services/classes.php?email='+user.email+'&type='+user.type;
+  },
+  getAddRecordURL: function () {
+    return '../web-services/add-class.php';
+  },
+  getDeleteRecordURL: function () {
+    return '../web-services/delete-class.php';
+  },
+  getEditRecordURL: function () {
+    return '../web-services/edit-class.php';
+  },
+  data: 'classes',
+  cols: ['Class ID', 'Course', 'Teacher', 'Student', 'Time'],
+  fields: ['id', 'course', 'teacher', 'student', 'time'],
+  form: ['number', 'text', 'text', 'text', 'date']
+};
 
 var courses = {
   title: 'Courses',
@@ -41,7 +67,8 @@ var courses = {
   },
   data: 'courses',
   cols: ['Course ID', 'Title', 'Description'],
-  fields: ['id', 'title', 'description']
+  fields: ['id', 'title', 'description'],
+  form: ['number', 'text', 'text']
 };
 
 var payments = {
@@ -61,7 +88,8 @@ var payments = {
   },  
   data: 'payments',
   cols: ['Transaction ID', 'Cardholder', 'Amount', 'Description', 'Date'],
-  fields: ['transaction_id', 'cardholder', 'amount', 'description', 'date']
+  fields: ['transaction_id', 'cardholder', 'amount', 'description', 'date'],
+  form: ['text', 'text', 'number', 'text', 'date']
 };
 
 var users = {
@@ -81,5 +109,6 @@ var users = {
   },  
   data: 'users',
   cols: ['User ID', 'Email', 'Password', 'Type'],
-  fields: ['id', 'email', 'password', 'type']
+  fields: ['id', 'email', 'password', 'type'],
+  form: ['number', 'email', 'text', 'text']
 };
