@@ -4,6 +4,21 @@
  * and open the template in the editor.
  */
 
+function clearResponse(res) {
+    // preserve newlines, etc - use valid JSON
+    res = res.replace(/\\n/g, "\\n")
+            .replace(/\\'/g, "\\'")
+            .replace(/\\"/g, '\\"')
+            .replace(/\\&/g, "\\&")
+            .replace(/\\r/g, "\\r")
+            .replace(/\\t/g, "\\t")
+            .replace(/\\b/g, "\\b")
+            .replace(/\\f/g, "\\f");
+    // remove non-printable and other non-valid JSON chars
+    res = res.replace(/[\u0000-\u0019]+/g,"");
+    
+    return res;
+}
 
 function setupReport(report) {
     var modes;
@@ -11,7 +26,7 @@ function setupReport(report) {
     modes = {
         close: function () {
             $('#' + report.title + common.container).hide();
-            $('#' + report.title + common.close).hide();
+            $('#' + report.title + common.menu).hide();
             $('#' + report.title + common.input).hide();
             $('#' + report.title + common.error).hide();
             $('#' + report.title + common.success).hide();
@@ -24,7 +39,7 @@ function setupReport(report) {
             $('#' + report.title + common.new).hide();
             $('#' + report.title + common.input).hide();
 
-            $('#' + report.title + common.close).show();
+            $('#' + report.title + common.menu).show();
             $('#' + report.title + common.container).show();
             $('.' + report.title + common.records).show();
         },
@@ -33,12 +48,16 @@ function setupReport(report) {
             $('#' + report.title + common.open).hide();
             $('#' + report.title + common.container).show();
             $('#' + report.title + common.input).show();
-            $('#' + report.title + common.close).show();
+            $('#' + report.title + common.menu).show();
 
             $('.' + report.title + common.records).hide();            
         },
         save: function () {
             addRecord(report);
+        },
+        refresh: function () {
+            $('.' + report.title + common.records).remove();
+            loadReport(report);
         }
     };
     
@@ -48,6 +67,7 @@ function setupReport(report) {
     $('#' + report.title + common.close).click(modes.close);
     $('#' + report.title + common.new).click(modes.new);
     $('#' + report.title + common.save).click(modes.save);
+    $('#' + report.title + common.refresh).click(modes.refresh);
 }
 
 function loadReport(report) {
@@ -56,17 +76,7 @@ function loadReport(report) {
         type: "post",
         dataType: "json",
         success: function(data, textStatus, jqXHR) {
-            // preserve newlines, etc - use valid JSON
-            data = data.replace(/\\n/g, "\\n")  
-                           .replace(/\\'/g, "\\'")
-                           .replace(/\\"/g, '\\"')
-                           .replace(/\\&/g, "\\&")
-                           .replace(/\\r/g, "\\r")
-                           .replace(/\\t/g, "\\t")
-                           .replace(/\\b/g, "\\b")
-                           .replace(/\\f/g, "\\f");
-            // remove non-printable and other non-valid JSON chars
-            data = data.replace(/[\u0000-\u0019]+/g,""); 
+            data = clearResponse(data);
             var result = JSON.parse(data);
             drawTable(report, result[report.data]);
             onSuccess(report, 'Data Loaded Successfully!');
@@ -174,7 +184,7 @@ function drawRow(report, rowData, cl, index) {
     for (var i = 0; i<fields.length; i++) {
         row.append($("<td class='"+ cl +"'><input class='text-center' type='text' id='" +
                 report.title + fields[i] + (index + 1) +
-                "' value='" + rowData[fields[i]] + "'></td>"));
+                "' placeholder='" + rowData[fields[i]] + "'></td>"));
     }
 
     row.append($("<td class='"+ cl +"'>" + editBtn + deleteBtn + "</td>"));
