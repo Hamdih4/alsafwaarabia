@@ -75,9 +75,33 @@ function buildReportView (report) {
                     '</table>' +
                 '</div>'+
                 
-                '<button id="' + report.title + common.close + '" type="button" class="btn btn-default" aria-label="Left Align">' +
-                    '<span class="glyphicon glyphicon glyphicon-remove" aria-hidden="true"> Close</span>' +
-                '</button>' +
+                '<div class="row btn-group" role="group" id="' + report.title + common.menu + '">' +
+                
+                    '<button id="' + report.title + common.close + '" type="button" class="btn btn-default" aria-label="Left Align">' +
+                        '<span class="glyphicon glyphicon glyphicon-remove" aria-hidden="true"> Close</span>' +
+                    '</button>' +
+
+                    '<button id="' + report.title + common.left + '" type="button" class="btn btn-warning" aria-label="Left Align">' +
+                        '<span class="glyphicon glyphicon glyphicon-triangle-left" aria-hidden="true"> </span>' +
+                    '</button>' +
+
+                    '<button id="' + report.title + common.first + '" type="button" class="btn btn-default" aria-label="Left Align">' +
+                        '1' +
+                    '</button>' +
+
+                    '<button id="' + report.title + common.last + '" type="button" class="btn btn-default" aria-label="Left Align">' +
+                        '2' +
+                    '</button>' +
+
+                    '<button id="' + report.title + common.right + '" type="button" class="btn btn-warning" aria-label="Left Align">' +
+                        '<span class="glyphicon glyphicon glyphicon-triangle-right" aria-hidden="true"> </span>' +
+                    '</button>' +
+                
+                    '<button id="' + report.title + common.refresh + '" type="button" class="btn btn-primary" aria-label="Left Align">' +
+                        '<span class="glyphicon glyphicon glyphicon-refresh" aria-hidden="true"> </span>' +
+                    '</button>' +
+                
+                '</div>' +
 
             '</div>' +
         '</div>';
