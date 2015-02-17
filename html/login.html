@@ -29,7 +29,7 @@ and open the template in the editor.
                 <span class="input-group-btn">
                     <button class="btn btn-default" type="button">Email</button>
                 </span>
-                <input type="text" class="form-control" placeholder="myemail@website.com">
+                <input type="text" class="form-control" placeholder="myemail@website.com" id="email">
             </div>
 
             <div class="row">&nbsp;</div>
@@ -38,7 +38,7 @@ and open the template in the editor.
                 <span class="input-group-btn">
                         <button class="btn btn-default" type="button">Password</button>
                 </span>
-                <input type="password" class="form-control">
+                <input type="password" class="form-control" id="password">
             </div>
             
             <div class="row">&nbsp;</div>
@@ -55,10 +55,41 @@ and open the template in the editor.
             
           </div>
           <div class="text-center panel-footer">
-                <button type="button" class="btn btn-primary" aria-label="Left Align">
+                <button type="button" class="btn btn-primary" aria-label="Left Align" id="login">
                   <span class="glyphicon glyphicon glyphicon-tags" aria-hidden="true"> Submit</span>
                 </button>
           </div>
         </div>
+        
+        <script>
+            $('#login').click(function () {
+                var email = $('#email').val(),
+                    password = $('#password').val();
+                
+                $.ajax({
+                    url: "../web-services/login.php",
+                    type: "post",
+                    dataType: "json",
+                    data: {
+                        email: email,
+                        password: password
+                    },
+                    success: function(data, textStatus, jqXHR) {
+                        console.log(data);
+                        
+                        var date = new Date();
+                        // add a day
+                        date.setDate(date.getDate() + 1);
+                        
+                        document.cookie="email=" + email + "; expires=" + date;
+                        document.cookie="password=" + password + "; expires=" + date;
+                    },
+                    error: function(a, textStatus, c) {
+                        //onError(report, a.responseText);
+                        console.log('error', a);
+                    }
+                });
+            });
+        </script>
     </body>
 </html>
