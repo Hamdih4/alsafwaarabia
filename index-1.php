@@ -6,6 +6,7 @@ if (!$page)
 {
     $page = 'home';
 }
+
 ?>
 <!DOCTYPE html>
 <!--
@@ -40,7 +41,7 @@ and open the template in the editor.
             </div>
 
             <div class="row">
-                <object class="menu" type="text/html" data="html/menu.html"></object>
+                <object class="menu" type="text/html" data="html/menu.html" id="menu"></object>
             </div>		
 
             <div class="row">
@@ -59,6 +60,28 @@ and open the template in the editor.
             <div class="footer lead row text-center">
                 Copy right 2015 - <a href="http://talk-vision.com/">TalkVision</a>
             </div>
-        </div>        
+        </div>
+        
+        <script> 
+        $(function () {            
+            if (sessionStorage.email) {
+                console.log('found cookie');
+                $('#menu').attr('data', 'html/menu-logged-in.html');
+            }
+
+            $.ajax({
+                url: "web-services/who-am-i.php",
+                type: "post",
+                dataType: "json",
+                success: function(data, textStatus, jqXHR) {
+                    console.log(data);
+                },
+                error: function(a, textStatus, c) {
+                    console.log('error', a);
+                }
+            });
+           
+        }());
+        </script>
     </body>
 </html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+    <head>
+        <title>Alsafwa Arabia</title>
+
+        <script src="//code.jquery.com/jquery-1.11.2.min.js"></script>
+
+        <!-- Latest compiled and minified CSS -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
+
+        <!-- Optional theme -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
+
+        <!-- Latest compiled and minified JavaScript -->
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>		
+    </head>
+    <body style="overflow:hidden">
+        <div class="row">
+            <nav class="col-sm-9">
+              <!-- <div class="container"> -->
+                <ul class="nav navbar-nav">
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=home" target="_top">
+                        <span class="glyphicon glyphicon glyphicon-home" aria-hidden="true"> Home</span>
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=tuition" target="_top">
+                        <span class="glyphicon glyphicon glyphicon-usd" aria-hidden="true"> Tuition</span>
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=pay" target="_top">
+                        <span class="glyphicon glyphicon glyphicon-credit-card" aria-hidden="true"> Pay</span>
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=levels" target="_top">
+                        <span class="glyphicon glyphicon glyphicon-tasks" aria-hidden="true"> Levels</span>
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=reports" target="_top">
+                        <span class="glyphicon glyphicon-stats" aria-hidden="true"> Reports</span>
+                    </a>
+                </li>
+                
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=about" target="_top">
+                        <span class="glyphicon glyphicon-question-sign" aria-hidden="true"> About</span>
+                    </a>
+                </li>
+
+              </ul>
+              <!-- </div> -->
+            </nav>
+
+            <nav class="navbar-fixed-right">
+                <ul class="nav navbar-nav">
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" id="logout" target="_top">
+                        <span class="glyphicon glyphicon-user" aria-hidden="true"> Logout</span>
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=account" id="account" target="_top">
+                        <span class="glyphicon glyphicon-cog" aria-hidden="true"> Account</span>
+                    </a>
+                </li>
+
+<!--                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=arabic" target="_top">
+                        <span class="glyphicon glyphicon-font" aria-hidden="true"> Arabic</span>
+                    </a>
+                </li>-->
+
+                <li class="active">
+                    <a class="nav navbar-nav" aria-label="Left Align" href="../index-1.php?page=chat" target="_top">
+                        <span class="glyphicon glyphicon-comment" aria-hidden="true"> Chat</span>
+                    </a>
+                </li>
+
+              </ul>
+            </nav>
+        </div>
+        
+        <script>
+            $(function () {
+                if (sessionStorage.email) {
+                    var name = (sessionStorage.email.split('@')[0]).toUpperCase().substr(0,5);
+                    $('#account span').text(' ' + name);                     
+                }
+                
+                $('#logout').click(function () {
+                    sessionStorage.clear();
+                    
+                    parent.location = '../index-1.php?page=login';
+                });
+            }());
+        </script>
+    </body>
+</html>

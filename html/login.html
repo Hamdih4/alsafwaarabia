@@ -22,14 +22,26 @@ and open the template in the editor.
         <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
     </head>
     <body>
-        <div class="panel panel-primary">
+        <div id="logged-in" hidden>
+            <div class="alert alert-success" role="alert">
+                Already logged in, redirecting in 3 seconds to home page...
+            </div>
+        </div>
+
+        <div class="panel panel-primary" id="login">
           <div class="panel-heading lead">Login</div>
           <div class="panel-body">
+            <div id="error" hidden>
+                <div class="alert alert-danger" role="alert" id="child"></div>
+            </div>
+              
+            <div class="row">&nbsp;</div>
+              
             <div class="input-group">
                 <span class="input-group-btn">
                     <button class="btn btn-default" type="button">Email</button>
                 </span>
-                <input type="text" class="form-control" placeholder="myemail@website.com" id="email">
+                <input type="email" class="form-control" placeholder="myemail@website.com" id="email" required>
             </div>
 
             <div class="row">&nbsp;</div>
@@ -55,41 +67,53 @@ and open the template in the editor.
             
           </div>
           <div class="text-center panel-footer">
-                <button type="button" class="btn btn-primary" aria-label="Left Align" id="login">
+                <button type="button" class="btn btn-primary" aria-label="Left Align" id="submit">
                   <span class="glyphicon glyphicon glyphicon-tags" aria-hidden="true"> Submit</span>
                 </button>
           </div>
         </div>
         
-        <script>
-            $('#login').click(function () {
-                var email = $('#email').val(),
-                    password = $('#password').val();
+        <script> 
+        $(function () {
+            if (sessionStorage.email) {
+                $('#logged-in').show();
+                $('#login').hide();
                 
-                $.ajax({
-                    url: "../web-services/login.php",
-                    type: "post",
-                    dataType: "json",
-                    data: {
-                        email: email,
-                        password: password
-                    },
-                    success: function(data, textStatus, jqXHR) {
-                        console.log(data);
-                        
-                        var date = new Date();
-                        // add a day
-                        date.setDate(date.getDate() + 1);
-                        
-                        document.cookie="email=" + email + "; expires=" + date;
-                        document.cookie="password=" + password + "; expires=" + date;
-                    },
-                    error: function(a, textStatus, c) {
-                        //onError(report, a.responseText);
-                        console.log('error', a);
-                    }
-                });
+                setTimeout(function () {
+                    parent.location.href='../index-1.php?page=home';
+                }, 3000);
+            } else {
+                $('#logged-in').hide();
+                $('#login').show();
+            }
+        }());
+            
+        $('#submit').click(function () {
+            var email = $('#email').val(),
+                password = $('#password').val();
+
+            $.ajax({
+                url: "../web-services/login.php",
+                type: "post",
+                dataType: "json",
+                data: {
+                    email: email,
+                    password: password
+                },
+                success: function(data, textStatus, jqXHR) {                        
+                    var date = new Date();
+                    // add a day
+                    date.setDate(date.getDate() + 1);
+                    sessionStorage.email = email;
+                    
+                    parent.location.reload();
+                },
+                error: function(a, textStatus, c) {
+                    $('#error').show();
+                    $('#child').text(a.responseText);
+                }
             });
+        });
         </script>
     </body>
 </html>
