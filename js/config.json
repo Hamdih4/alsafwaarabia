@@ -1,0 +1,12 @@
+{
+    "name": "hamdih4",
+    "admin": {
+        "reports": ["courses", "payments", "users", "classes"]
+    },
+    "teacher": {
+        "reports": ["students", "classes"]
+    },
+    "student": {
+        "reports": ["teachers", "classes"]
+    }
+}
