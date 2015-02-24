@@ -41,7 +41,7 @@ if ($course && $student && $teacher && $time)
     
     if ($db->affected_rows == 1)
     {
-        echo "Successfully added new course!";
+        echo "Successfully added new class!";
     }
     else 
     {
