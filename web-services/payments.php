@@ -27,23 +27,18 @@ define('DB_COLLATE', '');
 
 $db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
-$email = $_GET['email'];
-$type = $_GET['type'];
-
-//$email = $_COOKIE['email'];
-//$type = $_COOKIE['type'];
+$email = $_POST['email'];
 
 if ($email) 
 {
-    if ($type == 'student')
-    {
-        
-    }
-    else if ($type == 'teacher')
-    {
-        
-    }
-    else if ($type == 'admin')
+
+    $result = $db->query("SELECT * FROM user where email='$email'");
+    $record = $result->fetch_object();
+    
+    $type = $record->type;
+    $id = $record->id;
+    
+    if ($type == 'admin')
     {
         $result = $db->query("SELECT * FROM payment");
 
@@ -72,8 +67,18 @@ if ($email)
             echo json_encode($data);
         }
     }
-} else {
-    echo 'Not Allowed!';
+    else if ($type == 'student')
+    {
+        echo 'Error: No results found!';
+    }
+    else if ($type == 'teacher')
+    {
+        echo 'Error: No results found!';
+    }
+}
+else
+{
+    echo 'Error: Missing information!';
 }
 ?>
 

@@ -27,50 +27,117 @@ define('DB_COLLATE', '');
 
 $db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
-$email = $_GET['email'];
-$type = $_GET['type'];
+$email = $_POST['email'];
 
-//$email = $_COOKIE['email'];
-//$type = $_COOKIE['type'];
+$jsonHeader = '{"courses": [';
+
+function getJSONFormattedRecord($id, $title, $desc) {
+    return  '{'.
+                '"id":"'.$id.'",'.
+                '"title":"'.$title.'",'.
+                '"description":"'.$desc.'"'.
+            '}';
+}
 
 if ($email) 
-{
-    if ($type == 'student')
-    {
-        
-    }
-    else if ($type == 'teacher')
-    {
-        
-    }
-    else if ($type == 'admin')
+{   
+    $result = $db->query("SELECT * FROM user where email='$email'");
+    $record = $result->fetch_object();
+    
+    $type = $record->type;
+    $id = $record->id;
+    
+    if ($type == 'admin')
     {
         $result = $db->query("SELECT * FROM course");
 
         if ($result->num_rows > 0)
         {
             $counter = 0;
-            $data = '{"courses": [';
+            $data = $jsonHeader;
             while ($record = $result->fetch_object())
             {
-                $data .= '{"id":"'.$record->id.
-                        '","title":"'.$record->title.
-                        '","description":"'.$record->description.
-                    '"}';
+                $data .= getJSONFormattedRecord($record->id, 
+                        $record->title, 
+                        $record->description);
+
+                if ($counter != $result->num_rows - 1) {
+                    $data .= ',';
+                }
+
+                $counter++;
+            }
+
+            $data .= ']}';
+
+            return json_encode($data);
+        } else {
+            echo 'error';
+        }
+
+        echo json_encode('No result');
+    }
+    else if ($type == 'teacher')
+    {
+        $result = $db->query("SELECT * FROM class where teacher_id='$id'");
+        
+        if($result->num_rows > 0)
+        {
+            $counter = 0;
+            $data = $jsonHeader;
+            while ($record = $result->fetch_object())
+            {
+                $c_result = $db->query("SELECT * FROM course where id='$record->course_id'");
+                $c_record = $c_result->fetch_object();
+                
+                $data .= getJSONFormattedRecord($c_record->id, 
+                        $c_record->title, 
+                        $c_record->description);
 
                 if ($counter != $result->num_rows - 1) {
                     $data .= ',';
                 }
                 
-                $counter++;                
+                $counter++;  
             }
             
             $data .= ']}';
-                        
+            
             echo json_encode($data);
         }
     }
-} else {
+    else if ($type == 'student')
+    {
+        $result = $db->query("SELECT * FROM class where student_id='$id'");
+        
+        if($result->num_rows > 0)
+        {
+            $counter = 0;
+            $data = $jsonHeader;
+            while ($record = $result->fetch_object())
+            {
+                $c_result = $db->query("SELECT * FROM course where id='$record->course_id'");
+                $c_record = $c_result->fetch_object();
+
+                $data .= getJSONFormattedRecord($c_record->id, 
+                        $c_record->title, 
+                        $c_record->description);
+
+                if ($counter != $result->num_rows - 1) {
+                    $data .= ',';
+                }
+                
+                $counter++;  
+            }
+            
+            $data .= ']}';
+            
+            echo json_encode($data);
+        }
+    }
+}
+else    
+{
     echo "Error: fields missing";
 }
 ?>

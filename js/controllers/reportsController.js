@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 
-function clearResponse(res) {
+function cleanResponse(res) {
     // preserve newlines, etc - use valid JSON
     res = res.replace(/\\n/g, "\\n")
             .replace(/\\'/g, "\\'")
@@ -71,12 +71,24 @@ function setupReport(report) {
 }
 
 function loadReport(report) {
+    var data,
+        email;
+    
+    email = sessionStorage.email;
+    
+    if (email) {
+        data = {
+            email: email
+        }
+    }
+    
     $.ajax({
         url: report.getURL(),
         type: "post",
         dataType: "json",
+        data: data,
         success: function(data, textStatus, jqXHR) {
-            data = clearResponse(data);
+            data = cleanResponse(data);
             var result = JSON.parse(data);
             drawTable(report, result[report.data]);
             onSuccess(report, 'Data Loaded Successfully!');
