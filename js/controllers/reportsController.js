@@ -87,7 +87,7 @@ function addRecord(report) {
     var data = {},
         title;
     
-    data = AA.ajax.getFormData(report.title, report.fields, -1);
+    data = AA.ajax.getFormData(report.title, report.records, -1);
     
     title = report.data.substring(0, report.data.length - 1);
                 
@@ -107,7 +107,7 @@ function deleteRecord(report, index) {
         id,
         title;
     
-    id = report.fields[0];
+    id = report.records[0];
     data[id] = $('#' + report.title + id + (index + 1)).val();
 
     title = report.data.substring(0, report.data.length - 1);
@@ -127,7 +127,7 @@ function editRecord(report, index) {
     var data = {},
         title;
 
-    data = AA.ajax.getFormData(report.title, report.fields, index);
+    data = AA.ajax.getFormData(report.title, report.records, index);
     
     title = report.data.substring(0, report.data.length - 1);
     
@@ -157,7 +157,8 @@ function drawTable(report, data) {
 
 function drawRow(report, rowData, cl, index) {
     var row,
-        fields,
+        records,
+        list,
         editBtn = '',
         deleteBtn = '',
         editBtnId,
@@ -167,15 +168,34 @@ function drawRow(report, rowData, cl, index) {
     deleteBtnId = report.title + common.remove + (index+1);
 
     row = $(AA.report.builder.createRow(report.title + common.records));
-    fields = report.fields;
+    records = report.records;
 
     editBtn = AA.report.builder.createButton(editBtnId, '', 'glyphicon-edit', 'primary');
     deleteBtn = AA.report.builder.createButton(deleteBtnId, '', 'glyphicon-remove', 'danger');
     
     $('#' + report.title + common.table).append(row);
 
-    for (var i = 0; i<fields.length; i++) {
-        var input = AA.report.builder.createInput(report.title + fields[i] + (index + 1), rowData[fields[i]]);
+    for (var i = 0; i<records.length; i++) {
+        var input;
+        
+        if ('text' === report.inputs[i]) {
+            input = AA.report.builder.createInput(report.title + records[i] + (index + 1), rowData[records[i]]);
+        } else if ('label' === report.inputs[i]) {
+            input = AA.report.builder.createText(report.title + records[i] + (index + 1), rowData[records[i]]);
+        } else if ('list' === report.inputs[i]) {
+//            input = AA.report.builder.createList(report.title + records[i] + (index + 1));
+//            $(input).append($(AA.report.builder.createOption(i, rowData[records[i]])));
+            input = '<select id="' + report.title + records[i] + (index + 1) + '">' +
+                AA.report.builder.createOption(i, rowData[records[i]]) +
+                '</select>';
+        } else if ('time' === report.inputs[i]) {
+            input = AA.report.builder.createTime(report.title + records[i] + (index + 1), rowData[records[i]]);
+        } else if ('number' === report.inputs[i]) {
+            input = AA.report.builder.createNumber(report.title + records[i] + (index + 1), rowData[records[i]]);
+        } else if ('date' === report.inputs[i]) {
+            input = AA.report.builder.createDate(report.title + records[i] + (index + 1), rowData[records[i]]);
+        }
+        
         var cell = AA.report.builder.createCell(cl, input);
         row.append($(cell));
     }
@@ -186,7 +206,7 @@ function drawRow(report, rowData, cl, index) {
 
     $('#' + editBtnId).click(function () {
         var confirmed = confirm("Are you sure you want to save changes to " + report.title +
-                " id =(" +  rowData[fields[0]] + ")!");
+                " id =(" +  rowData[records[0]] + ")!");
         if (confirmed) {
             editRecord(report, index);
         }
@@ -194,7 +214,7 @@ function drawRow(report, rowData, cl, index) {
     
     $('#' + deleteBtnId).click(function () {
         var confirmed = confirm("Are you sure you want to delete from " + report.title +
-                " id =(" +  rowData[fields[0]] + ")!");
+                " id =(" +  rowData[records[0]] + ")!");
         if (confirmed) {
             deleteRecord(report, index);
         }

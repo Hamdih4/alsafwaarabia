@@ -10,8 +10,8 @@ function buildReportView (report) {
         view,
         add = '';
     
-    for (var i=0; i < report.cols.length; i++) {
-        fields += '<td><input type="text" id="' + report.title + '-' + report.fields[i] + '"  class="form-control"></td>';
+    for (var i=0; i < report.records.length; i++) {
+        fields += '<td><input type="text" id="' + report.title + '-' + report.records[i] + '"  class="form-control"></td>';
     }
     
     if ('admin' === AA.app.getType()) {
@@ -37,7 +37,7 @@ function buildReportView (report) {
                     '<table id="' + report.title + common.table + '" class="table table-bordered">' +
                         '<thead>' +
                             '<tr>' +
-                                AA.report.builder.createHeader(report.cols) +
+                                AA.report.builder.createHeader(report.fields) +
                             '</tr>' +
                         '</thead>' +
                         '<tr id="' + report.title + common.input + '">' +

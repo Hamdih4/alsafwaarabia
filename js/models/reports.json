@@ -8,18 +8,25 @@
             "title": "Classes",
             "icon": "glyphicon-list-alt",
             "data": "classes",
-            "cols": [
+            "fields": [
                 "Class ID",
                 "Course",
                 "Teacher",
                 "Student",
                 "Time"
             ],
-            "fields": [
+            "records": [
                 "id",
                 "course",
                 "teacher",
                 "student",
+                "time"
+            ],
+            "inputs": [
+                "label",
+                "list",
+                "list",
+                "list",
                 "time"
             ]
         },
@@ -27,33 +34,45 @@
             "title": "Courses",
             "icon": "glyphicon-book",
             "data": "courses",
-            "cols": [
+            "fields": [
                 "Course ID",
                 "Title",
                 "Description"
             ],
-            "fields": [
+            "records": [
                 "id",
                 "title",
                 "description"
+            ],
+            "inputs": [
+                "label",
+                "text",
+                "text"
             ]
         },
         "payments" : {
             "title": "Payments",
             "icon": "glyphicon-usd",
             "data": "payments",
-            "cols": [
+            "fields": [
                 "Transaction ID",
                 "Cardholder",
                 "Amount",
                 "Description",
                 "Date"
             ],
-            "fields": [
-                "transaction_id",
+            "records": [
+                "id",
                 "cardholder",
                 "amount",
                 "description",
+                "date"
+            ],
+            "inputs": [
+                "text",
+                "text",
+                "text",
+                "text",
                 "date"
             ]
         },
@@ -61,51 +80,69 @@
             "title": "Users",
             "icon": "glyphicon-user",
             "data": "users",
-            "cols": [
+            "fields": [
                 "User ID",
                 "Email",
                 "Password",
                 "Type"
             ],
-            "fields": [
+            "records": [
                 "id",
                 "email",
                 "password",
                 "type"
+            ],
+            "inputs": [
+                "label",
+                "email",
+                "text",
+                "list"
             ]
         },
         "teachers" : {
             "title": "Teachers",
             "icon": "glyphicon-user",
             "data": "teachers",
-            "cols": [
+            "fields": [
                 "Teacher Name",
                 "Email",
                 "Skype",
                 "Phone No."
             ],
-            "fields": [
+            "records": [
                 "name",
                 "email",
                 "skype",
                 "phone"
+            ],
+            "inputs": [
+                "label",
+                "label",
+                "label",
+                "label"
             ]
         },
         "students" : {
             "title": "Students",
             "icon": "glyphicon-user",
             "data": "students",
-            "cols": [
+            "fields": [
                 "Student Name",
                 "Email",
                 "Skype",
                 "Phone No."
             ],
-            "fields": [
+            "records": [
                 "name",
                 "email",
                 "skype",
                 "phone"
+            ],
+            "inputs": [
+                "label",
+                "label",
+                "label",
+                "label"
             ]
         }
     }

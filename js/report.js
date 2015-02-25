@@ -46,11 +46,10 @@ var AA = AA || {};
     }
     
     function createHeader(headers) {
-        var result;
+        var result = '';
         
         for (var i=0; i < headers.length; i++) {
-            result += '<th class="text-center info" data-field="' +
-                headers[i] + '" data-radio="true">' + headers[i] + '</th>';
+            result += '<th class="text-center info" data-radio="true">' + headers[i] + '</th>';
         }
         
         if ('admin' === AA.app.getType()) {
@@ -77,6 +76,35 @@ var AA = AA || {};
                id +  '" value="' + value + '">';
     }
     
+    function createText(id, value) {
+        return '<label class="text-center" id="' +
+               id +  '">' + value + '</label>';
+    }
+    
+    function createOption(id, value) {
+        return '<option class="text-center" id="' +
+               id +  '" value="' + value + '">' + value + '</option>';
+    }
+
+    function createList(cl) {
+        return '<select class="' + cl + '"/>';
+    }
+    
+    function createTime(id, value) {
+        return '<input class="text-center" type="time" id="' +
+               id +  '" value="' + value + '">';
+    }
+    
+    function createDate(id, value) {
+        return '<input class="text-center" type="date" id="' +
+               id +  '" value="' + value + '">';
+    }
+    
+    function createNumber(id, value) {
+        return '<input class="text-center" type="number" id="' +
+               id +  '" value="' + value + '">';
+    }
+    
     AA.report = {
         load: load,
         getModel: getModel,
@@ -87,7 +115,13 @@ var AA = AA || {};
             getOddRowStyle: getOddRowStyle,
             createRow: createRow,
             createCell: createCell,
-            createInput: createInput
+            createInput: createInput,
+            createText: createText,
+            createOption: createOption,
+            createList: createList,
+            createTime: createTime,
+            createDate: createDate,
+            createNumber: createNumber
         }
     };
     

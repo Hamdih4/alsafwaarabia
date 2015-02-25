@@ -188,11 +188,22 @@ h3 {
     color: white;
 }
 
-input[type="text"] {
+input {
   display: block;
   margin: 0;
   width: 100%;
   /*appearance: none;*/
+  box-shadow: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  
+  margin: auto auto;
+}
+
+select {
+  display: block;
+  width: 100px;
   box-shadow: 0;
   border-radius: 0;
   border: 0;
