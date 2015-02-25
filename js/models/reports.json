@@ -1,0 +1,112 @@
+{
+    "name": "alsafwa-arabia",
+    "path": {
+        "services" : "../web-services/"
+    },
+    "reports": {
+        "classes" : {
+            "title": "Classes",
+            "icon": "glyphicon-list-alt",
+            "data": "classes",
+            "cols": [
+                "Class ID",
+                "Course",
+                "Teacher",
+                "Student",
+                "Time"
+            ],
+            "fields": [
+                "id",
+                "course",
+                "teacher",
+                "student",
+                "time"
+            ]
+        },
+        "courses" : {
+            "title": "Courses",
+            "icon": "glyphicon-book",
+            "data": "courses",
+            "cols": [
+                "Course ID",
+                "Title",
+                "Description"
+            ],
+            "fields": [
+                "id",
+                "title",
+                "description"
+            ]
+        },
+        "payments" : {
+            "title": "Payments",
+            "icon": "glyphicon-usd",
+            "data": "payments",
+            "cols": [
+                "Transaction ID",
+                "Cardholder",
+                "Amount",
+                "Description",
+                "Date"
+            ],
+            "fields": [
+                "transaction_id",
+                "cardholder",
+                "amount",
+                "description",
+                "date"
+            ]
+        },
+        "users" : {
+            "title": "Users",
+            "icon": "glyphicon-user",
+            "data": "users",
+            "cols": [
+                "User ID",
+                "Email",
+                "Password",
+                "Type"
+            ],
+            "fields": [
+                "id",
+                "email",
+                "password",
+                "type"
+            ]
+        },
+        "teachers" : {
+            "title": "Teachers",
+            "icon": "glyphicon-user",
+            "data": "teachers",
+            "cols": [
+                "Teacher Name",
+                "Email",
+                "Skype",
+                "Phone No."
+            ],
+            "fields": [
+                "name",
+                "email",
+                "skype",
+                "phone"
+            ]
+        },
+        "students" : {
+            "title": "Students",
+            "icon": "glyphicon-user",
+            "data": "students",
+            "cols": [
+                "Student Name",
+                "Email",
+                "Skype",
+                "Phone No."
+            ],
+            "fields": [
+                "name",
+                "email",
+                "skype",
+                "phone"
+            ]
+        }
+    }
+}
