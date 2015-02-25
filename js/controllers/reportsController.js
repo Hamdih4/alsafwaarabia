@@ -4,22 +4,6 @@
  * and open the template in the editor.
  */
 
-function cleanResponse(res) {
-    // preserve newlines, etc - use valid JSON
-    res = res.replace(/\\n/g, "\\n")
-            .replace(/\\'/g, "\\'")
-            .replace(/\\"/g, '\\"')
-            .replace(/\\&/g, "\\&")
-            .replace(/\\r/g, "\\r")
-            .replace(/\\t/g, "\\t")
-            .replace(/\\b/g, "\\b")
-            .replace(/\\f/g, "\\f");
-    // remove non-printable and other non-valid JSON chars
-    res = res.replace(/[\u0000-\u0019]+/g,"");
-    
-    return res;
-}
-
 function setupReport(report) {
     var modes;
     
@@ -72,99 +56,90 @@ function setupReport(report) {
 
 function loadReport(report) {
     var data,
-        email;
+        email,
+        url;
     
     email = sessionStorage.email;
     
     if (email) {
         data = {
             email: email
-        }
+        };
     }
     
-    $.ajax({
-        url: report.getURL(),
-        type: "post",
-        dataType: "json",
-        data: data,
-        success: function(data, textStatus, jqXHR) {
-            data = cleanResponse(data);
-            var result = JSON.parse(data);
-            drawTable(report, result[report.data]);
-            onSuccess(report, 'Data Loaded Successfully!');
-        },
-        error: function(a, b, c) {
-            console.log(a, b, c);
-            onError(report, a.responseText);
-        }
-    });
+    url = "../web-services/" + report.data + ".php";
+  
+    function success(data, textStatus, jqXHR) {
+        data = AA.json.clean(data);
+        var result = JSON.parse(data);
+        drawTable(report, result[report.data]);
+        onSuccess(report, 'Data Loaded Successfully!');
+    }
+    
+    function error(err) {
+        onError(report, err.responseText);
+    }
+  
+    AA.ajax.post(url, data, success, error);
 }
 
 function addRecord(report) {
     var data = {},
-        field;
+        title;
     
-    for (var i=0; i<report.fields.length; i++) {
-        field = report.fields[i];
-        data[field] = $('#' + report.title + '-' + field).val();
+    data = AA.ajax.getFormData(report.title, report.fields, -1);
+    
+    title = report.data.substring(0, report.data.length - 1);
+                
+    function success(data) {
+        onSuccess(report, data);
+    }
+    
+    function error(err) {
+        onError(report, err.responseText);
     }
 
-    $.ajax({
-        url: report.getAddRecordURL(),
-        type: "post",
-        dataType: "json",
-        data: data,
-        success: function(data, textStatus, jqXHR) {
-            onSuccess(report, data);
-        },
-        error: function(a, textStatus, c) {
-            onError(report, a.responseText);
-        }
-    });
+    AA.ajax.post('../web-services/add-' + title + '.php', data, success, error);
 }
 
 function deleteRecord(report, index) {
     var data = {},
-        field;
+        id,
+        title;
     
-    field = report.fields[0];
-    data[field] = $('#' + report.title + field + (index + 1)).val();
+    id = report.fields[0];
+    data[id] = $('#' + report.title + id + (index + 1)).val();
 
-    $.ajax({
-        url: report.getDeleteRecordURL(),
-        type: "post",
-        dataType: "json",
-        data: data,
-        success: function(data, textStatus, jqXHR) {
-            onSuccess(report, data);
-        },
-        error: function(a, textStatus, c) {
-            onError(report, a.responseText);
-        }
-    });
+    title = report.data.substring(0, report.data.length - 1);
+
+    function success(data) {
+        onSuccess(report, data);
+    }
+    
+    function error(err) {
+        onError(report, err.responseText);
+    }
+
+    AA.ajax.post('../web-services/delete-' + title + '.php', data, success, error);
 }
 
 function editRecord(report, index) {
     var data = {},
-        field;
+        title;
 
-    for (var i=0; i<report.fields.length; i++) {
-        field = report.fields[i];
-        data[field] = $('#' + report.title + field + (index + 1)).val();
+    data = AA.ajax.getFormData(report.title, report.fields, index);
+    
+    title = report.data.substring(0, report.data.length - 1);
+    
+    function success(data) {
+        onSuccess(report, data);
     }
-
-    $.ajax({
-        url: report.getEditRecordURL(),
-        type: "post",
-        dataType: "json",
-        data: data,
-        success: function(data, textStatus, jqXHR) {
-            onSuccess(report, data);
-        },
-        error: function(a, textStatus, c) {
-            onError(report, a.responseText);
-        }
-    });
+    
+    function error(err) {
+        onError(report, err.responseText);
+    }
+    
+    AA.ajax.post('../web-services/edit-' + title + '.php', data, success, error);
 }
 
 function drawTable(report, data) {
@@ -174,7 +149,7 @@ function drawTable(report, data) {
         if (i % 2 === 0) {
             cl = '';
         } else {
-            cl = oddRowStyle;
+            cl = AA.report.builder.getOddRowStyle();
         }
         drawRow(report, data[i], cl, i);
     }  
@@ -183,25 +158,33 @@ function drawTable(report, data) {
 function drawRow(report, rowData, cl, index) {
     var row,
         fields,
-        editBtn,
-        deleteBtn;
+        editBtn = '',
+        deleteBtn = '',
+        editBtnId,
+        deleteBtnId;
 
-    row = $('<tr class="' + report.title + common.records + '"/>');
+    editBtnId = report.title + common.edit + (index+1);
+    deleteBtnId = report.title + common.remove + (index+1);
+
+    row = $(AA.report.builder.createRow(report.title + common.records));
     fields = report.fields;
-    editBtn = tableBuilder.buttons.edit[0] + report.title + common.edit + (index+1) + tableBuilder.buttons.edit[1];
-    deleteBtn = tableBuilder.buttons.remove[0] + report.title + common.remove + (index+1) + tableBuilder.buttons.remove[1];
 
+    editBtn = AA.report.builder.createButton(editBtnId, '', 'glyphicon-edit', 'primary');
+    deleteBtn = AA.report.builder.createButton(deleteBtnId, '', 'glyphicon-remove', 'danger');
+    
     $('#' + report.title + common.table).append(row);
 
     for (var i = 0; i<fields.length; i++) {
-        row.append($("<td class='"+ cl +"'><input class='text-center' type='text' id='" +
-                report.title + fields[i] + (index + 1) +
-                "' placeholder='" + rowData[fields[i]] + "'></td>"));
+        var input = AA.report.builder.createInput(report.title + fields[i] + (index + 1), rowData[fields[i]]);
+        var cell = AA.report.builder.createCell(cl, input);
+        row.append($(cell));
     }
 
-    row.append($("<td class='"+ cl +"'>" + editBtn + deleteBtn + "</td>"));
-    
-    $('#' + report.title + common.edit + (index + 1)).click(function () {
+    if ('admin' === AA.app.getType()) {
+        row.append($(AA.report.builder.createCell(cl, editBtn + deleteBtn)));
+    }
+
+    $('#' + editBtnId).click(function () {
         var confirmed = confirm("Are you sure you want to save changes to " + report.title +
                 " id =(" +  rowData[fields[0]] + ")!");
         if (confirmed) {
@@ -209,7 +192,7 @@ function drawRow(report, rowData, cl, index) {
         }
     });
     
-    $('#' + report.title + common.remove + (index + 1)).click(function () {
+    $('#' + deleteBtnId).click(function () {
         var confirmed = confirm("Are you sure you want to delete from " + report.title +
                 " id =(" +  rowData[fields[0]] + ")!");
         if (confirmed) {

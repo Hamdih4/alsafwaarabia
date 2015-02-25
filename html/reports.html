@@ -24,23 +24,31 @@ and open the template in the editor.
         <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
     </head>
     <body>
+        <script type="text/javascript" src="../js/common.js"></script>
         <script type="text/javascript" src="../js/models/reportsModel.js"></script>
         <script type="text/javascript" src="../js/views/reports.js"></script>
+        <script type="text/javascript" src="../js/report.js"></script>
         <script type="text/javascript" src="../js/controllers/reportsController.js"></script>
         <script>
-        $(function () {
-            buildReportView(courses);
-            buildReport(courses);
-            
-            buildReportView(payments);
-            buildReport(payments);
-            
-            buildReportView(users);
-            buildReport(users);
-            
-            buildReportView(classes);
-            buildReport(classes);
-        }());
+        AA.report.loadModel(function () {
+            AA.app.loadConfig(function () {
+                AA.app.loadType(function () {
+                    var config,
+                        model,
+                        type,
+                        userReports;
+
+                    config = AA.app.getConfig();
+                    model = AA.report.getModel();
+                    type = AA.app.getType();
+
+                    userReports = config[type].reports;
+                    for (var i=0; i < userReports.length; i++) {
+                        AA.report.load(model.reports[userReports[i]]);
+                    } 
+                });
+            });
+        });
         </script>
         
     </body>

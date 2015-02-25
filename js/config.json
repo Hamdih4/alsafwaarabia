@@ -1,12 +1,15 @@
 {
     "name": "hamdih4",
     "admin": {
+        "access": "read-write",
         "reports": ["courses", "payments", "users", "classes"]
     },
     "teacher": {
+        "access": "read-only",
         "reports": ["students", "classes"]
     },
     "student": {
+        "access": "read-only",
         "reports": ["teachers", "classes"]
     }
 }
