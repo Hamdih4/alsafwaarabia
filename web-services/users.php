@@ -8,7 +8,6 @@
 
 header('Content-type: application/json');
 
-
 define('DB_NAME', 'hamdih4_alsafwa');
 
 /** MySQL database username */

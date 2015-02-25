@@ -27,21 +27,92 @@ define('DB_COLLATE', '');
 
 $db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
-$email = $_GET['email'];
-$type = $_GET['type'];
-
-//$email = $_COOKIE['email'];
-//$type = $_COOKIE['type'];
+$email = $_POST['email'];
 
 if ($email) 
 {
+    $result = $db->query("SELECT * FROM user where email='$email'");
+    $record = $result->fetch_object();
+    
+    $type = $record->type;
+    
     if ($type == 'student')
     {
+        $result = $db->query(
+            "SELECT * FROM class, user, profile, course ".
+            "WHERE user.id=class.teacher_id ".
+            "AND user.id=profile.user_id ".
+            "AND course.id=class.course_id"  
+        );
         
+        if ($result->num_rows > 0)
+        {
+            $counter = 0;
+            $data = '{"classes": [';
+            
+            while ($record = $result->fetch_object())
+            { 
+                $data .= '{"id":"'.$record->id.
+                        '","course":"'.$record->title.
+                        '","teacher":"'.$record->first_name.' '.$record->last_name.
+                        '","student":"'.$record->student_id.
+                        '","time":"'.$record->time.
+                    '"}';
+
+                if ($counter != $result->num_rows - 1) {
+                    $data .= ',';
+                }
+                
+                $counter++;
+            }
+            
+            $data .= ']}';
+                        
+            echo json_encode($data);
+        }
+        else
+        {
+            echo 'Error: DB error!';
+        }
     }
     else if ($type == 'teacher')
-    {
+    {        
+        $result = $db->query(
+            "SELECT * FROM class, user, profile, course ".
+            "WHERE user.id=class.student_id ".
+            "AND user.id=profile.user_id ".
+            "AND course.id=class.course_id"  
+        );
         
+        if ($result->num_rows > 0)
+        {
+            $counter = 0;
+            $data = '{"classes": [';
+            
+            while ($record = $result->fetch_object())
+            { 
+                $data .= '{"id":"'.$record->id.
+                        '","course":"'.$record->title.
+                        '","teacher":"'.$record->teacher_id.
+                        '","student":"'.$record->first_name.' '.$record->last_name.
+                        '","time":"'.$record->time.
+                    '"}';
+
+                if ($counter != $result->num_rows - 1) {
+                    $data .= ',';
+                }
+                
+                $counter++;
+            }
+            
+            $data .= ']}';
+                        
+            echo json_encode($data);
+        }
+        else
+        {
+            echo 'Error: DB error!';
+        }
     }
     else if ($type == 'admin')
     {
@@ -82,6 +153,10 @@ if ($email)
             $data .= ']}';
                         
             echo json_encode($data);
+        }
+        else
+        {
+            echo 'Error: DB error!';
         }
     }
 } else {

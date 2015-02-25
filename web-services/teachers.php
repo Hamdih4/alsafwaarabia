@@ -31,18 +31,25 @@ $email = $_POST['email'];
 
 if ($email) 
 {
-    $result = $db->query("SELECT * FROM user where type='teacher'");
-
+    
+    $result = $db->query(
+        "SELECT * " .
+        "FROM profile " .
+        "INNER JOIN user " .
+        "ON user.id=profile.user_id " .
+        "AND user.type='teacher'"
+    );
+    
     if ($result->num_rows > 0)
     {   
         $counter = 0;
         $data = '{"teachers": [';
         while ($record = $result->fetch_object())
         {
-            $data .= '{"name":"'.$record->id.
+            $data .= '{"name":"'.$record->first_name.' '.$record->last_name.
                     '","email":"'.$record->email.
-                    '","skype":"'.$record->password.
-                    '","phone":"'.$record->type.
+                    '","skype":"'.$record->skype_id.
+                    '","phone":"'.$record->phone.
                 '"}';
 
             if ($counter != $result->num_rows - 1) {
