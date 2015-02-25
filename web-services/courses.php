@@ -70,12 +70,10 @@ if ($email)
 
             $data .= ']}';
 
-            return json_encode($data);
+            echo json_encode($data);
         } else {
-            echo 'error';
+            echo 'Error: No results found!';
         }
-
-        echo json_encode('No result');
     }
     else if ($type == 'teacher')
     {
@@ -104,6 +102,8 @@ if ($email)
             $data .= ']}';
             
             echo json_encode($data);
+        } else {
+            echo 'Error: No results found!';
         }
     }
     else if ($type == 'student')
@@ -133,6 +133,8 @@ if ($email)
             $data .= ']}';
             
             echo json_encode($data);
+        } else {
+            echo 'Error: No results found!';
         }
     }
 }

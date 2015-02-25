@@ -31,7 +31,6 @@ $email = $_POST['email'];
 
 if ($email) 
 {
-
     $result = $db->query("SELECT * FROM user where email='$email'");
     $record = $result->fetch_object();
     

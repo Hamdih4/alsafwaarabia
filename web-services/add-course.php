@@ -30,11 +30,8 @@ $db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 $title = $_POST['title'];
 $desc = $_POST['description'];
-$student = $_POST['student-id'];
-$teacher = $_POST['teacher-id'];
-$time = $_POST['time'];
 
-if ($title && $desc && $time)
+if ($title && $desc)
 {
     $sql = "INSERT INTO course (".
            "title, description) VALUES ('$title','$desc')";
@@ -43,29 +40,11 @@ if ($title && $desc && $time)
     
     if ($db->affected_rows == 1)
     {
-        echo "Successfully added new course!";
+        echo json_encode("Successfully added new course!");
     }
     else 
     {
-        echo "Course Error: ".$db->error;
-    }
-    
-    if ($student && $teacher) {
-        $sql = "INSERT INTO class (".
-               "course_id, teacher_id, student_id, time) ".
-               "VALUES (".
-               "'$db->insert_id','$teacher','$student','$time')";
-
-        $result = $db->query($sql);
-
-        if ($db->affected_rows == 1)
-        {
-            echo "Successfully added new class!";
-        }
-        else 
-        {
-            echo "Class Error: ".$db->error;
-        }
+        echo "Error: ".$db->error;
     }
 }
 else

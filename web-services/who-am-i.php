@@ -38,7 +38,7 @@ if ($email) {
 
         $type = $record->type;
 
-        echo $type;
+        echo json_encode($type);
     }
     catch (Exception $e)
     {

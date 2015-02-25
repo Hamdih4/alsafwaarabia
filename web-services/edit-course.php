@@ -38,7 +38,7 @@ if ($id && $title && $desc)
     
     if ($db->affected_rows == 1)
     {
-        echo "Successfully updated course ".$id."!";
+        echo json_encode("Successfully updated course ".$id."!");
     }
     else 
     {

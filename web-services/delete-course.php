@@ -38,7 +38,7 @@ if ($id)
     
     if ($db->affected_rows == 1)
     {
-        echo "Successfully removed course!";
+        echo json_encode("Successfully removed course!");
     }
     else 
     {
