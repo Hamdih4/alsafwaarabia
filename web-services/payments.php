@@ -47,7 +47,7 @@ if ($email)
             $data = '{"payments": [';
             while ($record = $result->fetch_object())
             {
-                $data .= '{"transaction_id":"'.$record->transaction_id.
+                $data .= '{"id":"'.$record->transaction_id.
                         '","cardholder":"'.$record->cardholder.
                         '","amount":"'.$record->amount.
                         '","description":"'.$record->description.

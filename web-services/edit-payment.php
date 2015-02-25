@@ -25,7 +25,7 @@ define('DB_COLLATE', '');
 
 $db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
-$id = $_POST['transaction_id'];
+$id = $_POST['id'];
 $holder = $_POST['cardholder'];
 $amount = $_POST['amount'];
 $desc = $_POST['description'];
@@ -42,7 +42,7 @@ if ($id && $holder && $desc && $amount && $date)
     
     if ($db->affected_rows == 1)
     {
-        echo "Successfully edited payment #".$id." information!";
+        echo json_encode("Successfully edited payment #".$id." information!");
     }
     else 
     {

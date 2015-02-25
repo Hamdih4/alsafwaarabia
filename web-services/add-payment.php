@@ -29,7 +29,7 @@ define('DB_COLLATE', '');
 
 $db = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
-$txn = $_POST['transaction_id'];
+$txn = $_POST['id'];
 $holder = $_POST['cardholder'];
 $amount = $_POST['amount'];
 $desc = $_POST['description'];
@@ -46,7 +46,7 @@ if ($txn && $holder && $amount && $desc && $date)
     
     if ($db->affected_rows == 1)
     {
-        echo "Successfully added new payment!";
+        echo json_encode("Successfully added new payment!");
     }
     else 
     {
