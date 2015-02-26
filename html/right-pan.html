@@ -33,11 +33,14 @@
                 <div class="panel panel-primary">
                   <div class="panel-heading lead">Register Now!</div>
                   <div class="panel-body">
+                    <div class="alert alert-danger" id="error"></div>
+                    <div class="alert alert-success" id="success"></div>
+                    
                     <div class="input-group">
                         <span class="input-group-btn">
                             <button class="btn btn-default" type="button">Email</button>
                         </span>
-                        <input type="text" class="form-control" placeholder="myemail@website.com">
+                        <input type="text" class="form-control" placeholder="myemail@website.com" id="email">
                     </div>
 
                     <div class="row">&nbsp;</div>
@@ -46,12 +49,12 @@
                         <span class="input-group-btn">
                                 <button class="btn btn-default" type="button">Password</button>
                         </span>
-                        <input type="password" class="form-control">
+                        <input type="password" class="form-control" id="password">
                     </div>
 
                   </div>
                   <div class="text-center panel-footer">
-                        <button type="button" class="btn btn-primary" aria-label="Left Align">
+                        <button type="button" class="btn btn-primary" aria-label="Left Align" id="register">
                           <span class="glyphicon glyphicon glyphicon-tags" aria-hidden="true"> Submit</span>
                         </button>
                   </div>
@@ -62,11 +65,14 @@
                 <div class="panel panel-primary">
                   <div class="panel-heading lead">Have a question?</div>
                   <div class="panel-body">
+                    <div class="alert alert-danger" id="error-2"></div>
+                    <div class="alert alert-success" id="success-2"></div>
+                      
                     <div class="input-group">
                         <span class="input-group-btn">
                             <button class="btn btn-default" type="button">Email</button>
                         </span>
-                        <input type="text" class="form-control" placeholder="myemail@website.com">
+                        <input type="text" class="form-control" placeholder="myemail@website.com" id="email-2">
                     </div>
 
                     <div class="row">&nbsp;</div>
@@ -74,13 +80,13 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">Message</div>
                         <div class="panel-body">
-                                <textarea type="text" class="form-control"></textarea>
+                            <textarea class="form-control" id="message"></textarea>
                         </div>
                     </div>
 
                   </div>
                   <div class="text-center panel-footer">
-                    <button type="button" class="btn btn-primary" aria-label="Left Align">
+                    <button type="button" class="btn btn-primary" aria-label="Left Align" id="question">
                       <span class="glyphicon glyphicon glyphicon-tags" aria-hidden="true"> Submit</span>
                     </button>
                   </div>
@@ -88,5 +94,72 @@
             </li>
             <li>&nbsp;</li>
         </ul>
+        
+        <script type="text/javascript" src="../js/common.js"></script>
+        <script>
+            function wait2Hide () {
+                setTimeout(function() {
+                    hideAll();
+                }, 3000);
+            };
+            
+            function hideAll() {
+                $('#success').hide();
+                $('#error').hide();
+
+                $('#success-2').hide();
+                $('#error-2').hide();
+            };
+            
+            hideAll();
+            
+            $('#register').click(function () {
+                $('#success').hide();
+                $('#error').hide();
+                
+                var data = {
+                    email: $('#email').val(),
+                    password: $('#password').val()
+                };
+                
+                function success(data) {
+                    $('#success').show();
+                    $('#success').text(data);
+                    wait2Hide();
+                }
+                
+                function error(err) {
+                    $('#error').show();
+                    $('#error').text(err.responseText);
+                    wait2Hide();
+                }
+                
+                AA.ajax.post('../web-services/register.php', data, success, error);
+            });
+            
+            $('#question').click(function () {
+                $('#success-2').hide();
+                $('#error-2').hide();
+                
+                var data = {
+                    email: $('#email-2').val(),
+                    message: $('#message').val()
+                };
+                
+                function success(data) {
+                    $('#success-2').show();
+                    $('#success-2').text(data);
+                    wait2Hide();
+                }
+                
+                function error(err) {
+                    $('#error-2').show();
+                    $('#error-2').text(err.responseText);
+                    wait2Hide();
+                }
+                
+                AA.ajax.post('../web-services/send-message.php', data, success, error);
+            });
+        </script>
     </body>
 </html>
